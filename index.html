@@ -327,7 +327,7 @@ video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:
    <p class="lead">Lasciaci nome e telefono. Ti richiamiamo per fare i conti del tuo centro. Se il laser non ti serve, te lo diciamo.</p>
    <p class="alt">Preferisci scrivere? <a data-wa data-ev="whatsapp" href="#">WhatsApp 351 846 6025</a></p>
   </div>
-  <form name="noleggio-laser" method="POST" action="grazie.html" data-netlify="true" netlify-honeypot="bot-field">
+  <form name="noleggio-laser" id="modulo">
    <input type="hidden" name="form-name" value="noleggio-laser">
    <p class="hp"><label>Non compilare <input name="bot-field"></label></p>
    <label>Nome e cognome <input name="nome" autocomplete="name" required></label>
@@ -343,6 +343,7 @@ video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:
    </label>
    <label class="consenso"><input type="checkbox" name="consenso" value="si" required><span>Ho letto l'<a href="privacy.html" target="_blank">informativa privacy</a> e accetto di essere ricontattata per questa richiesta.</span></label>
    <button class="btn btn-p" type="submit">Richiamatemi</button>
+   <p class="nota" style="margin:0">Si apre WhatsApp con la richiesta già scritta: premi invia e ti richiamiamo.</p>
   </form>
  </div>
 </section>
@@ -425,6 +426,17 @@ const CFG = {
     document.querySelectorAll('main section:not(.hero) .wrap').forEach(w => { w.classList.add('su'); io2.observe(w); });
   }
   if (fermo) vids.forEach(v => v.controls = true);
+
+  // Modulo: la richiesta parte su WhatsApp già compilata, poi pagina di ringraziamento (conversione)
+  const fm = document.getElementById('modulo');
+  if (fm) fm.addEventListener('submit', e => {
+    e.preventDefault();
+    if (fm.querySelector('[name=bot-field]').value) return;
+    const v = n => (fm.querySelector('[name='+n+']').value || '').trim();
+    const t = 'Richiesta noleggio laser Ares' + String.fromCharCode(10) + 'Nome: ' + v('nome') + String.fromCharCode(10) + 'Telefono: ' + v('telefono') + String.fromCharCode(10) + 'Centro: ' + v('centro') + String.fromCharCode(10) + 'Città: ' + v('citta') + String.fromCharCode(10) + 'Interesse: ' + v('versione');
+    window.open('https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
+    setTimeout(() => { location.href = 'grazie.html'; }, 400);
+  });
 
   // Conversioni: clic su WhatsApp e su Chiama
   document.querySelectorAll('[data-ev]').forEach(a => a.addEventListener('click', () => {
