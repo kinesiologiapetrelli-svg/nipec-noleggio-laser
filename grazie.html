@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Richiesta ricevuta · NIPEC Estetica</title><link rel="icon" href="img/favicon.svg" type="image/svg+xml"><style>
+@font-face{font-family:"Archivo";src:url(caratteri/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(caratteri/source-serif-4.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{
+ --bp:#123A63;--bn:#1C6EA4;--bc:#5AA6D6;--ink:#17222E;--gt:#44535F;--riga:#D4E3EF;--velo:#EAF2FA;--w:#FFFFFF;
+ --fa:"Archivo","Helvetica Neue",Arial,sans-serif;--fs:"Source Serif 4",Georgia,serif;--r:10px;--max:1120px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--ink);font:400 17px/1.55 var(--fs)}
+h1,h2,h3{font-family:var(--fa);color:var(--bp);margin:0}
+h2{font:700 clamp(26px,4.2vw,36px)/1.15 var(--fa);letter-spacing:-.01em;margin-bottom:12px}
+h3{font:700 19px/1.25 var(--fa);margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--bn)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.lab{display:block;font:600 12px/1.3 var(--fa);letter-spacing:.16em;text-transform:uppercase;color:var(--bn);margin-bottom:10px}
+section{padding:56px 0;border-top:1px solid var(--riga)}
+section.velo{background:var(--velo)}
+.lead{font-size:19px;color:var(--gt);max-width:60ch}
+:focus-visible{outline:3px solid var(--bc);outline-offset:3px}
+
+/* barra in alto */
+.top{position:sticky;top:0;z-index:10;background:var(--w);border-bottom:1px solid var(--riga)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.top svg{height:44px;width:auto;display:block}
+.top .tel{font:600 15px/1 var(--fa);color:var(--bp);text-decoration:none;white-space:nowrap}
+
+/* pulsanti */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 17px/1 var(--fa);text-decoration:none;border-radius:8px;padding:15px 20px;min-height:52px;border:0;cursor:pointer}
+.btn-p{background:var(--bn);color:var(--w)}
+.btn-p:hover{background:var(--bp)}
+.btn-o{background:var(--w);color:var(--bp);border:1.5px solid var(--bp)}
+.btn svg{width:20px;height:20px;flex:none}
+.azioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+/* apertura */
+.hero{padding:40px 0 48px;border:0}
+.hero .wrap{display:grid;gap:28px;align-items:center}
+.hero h1{font:700 clamp(34px,6vw,58px)/1.04 var(--fa);letter-spacing:-.015em;max-width:15ch;margin-bottom:14px}
+.prezzo{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+.prezzo b{font:700 clamp(40px,7vw,60px)/1 var(--fa);color:var(--bp)}
+.prezzo span{font:500 16px/1.3 var(--fa);color:var(--gt)}
+.zeri{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.zeri li{position:relative;padding-left:30px;font:600 17px/1.35 var(--fa);color:var(--ink)}
+.zeri li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--bn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.foto{background:var(--velo);border-radius:var(--r);padding:20px;display:flex;justify-content:center}
+.foto img{width:100%;max-width:380px;height:auto;display:block;filter:drop-shadow(0 18px 18px rgba(18,58,99,.18))}
+.nota{font-size:14px;color:var(--gt)}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.1fr .9fr;gap:48px}}
+
+/* schede */
+.grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--w);border:1px solid var(--riga);border-radius:var(--r);padding:22px}
+.card.forte{border-left:4px solid var(--bn)}
+.card .cifra{font:700 34px/1 var(--fa);color:var(--bp);margin:6px 0 4px}
+.card .cifra small{font:500 15px var(--fa);color:var(--gt)}
+.card ul{margin:10px 0 0;padding-left:18px}
+.card li{margin-bottom:4px}
+
+/* passi */
+.passi{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+@media(min-width:820px){.passi{grid-template-columns:repeat(4,1fr)}}
+.passi li{counter-increment:p;background:var(--w);border:1px solid var(--riga);border-radius:var(--r);padding:20px}
+.passi li::before{content:counter(p);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bp);color:var(--w);font:700 16px var(--fa);margin-bottom:10px}
+
+/* scheda tecnica */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--riga);vertical-align:top}
+th{font:600 14px/1.3 var(--fa);color:var(--gt);width:42%}
+
+/* zone */
+.zone{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.zone span{font:600 15px/1 var(--fa);color:var(--bp);background:var(--w);border:1px solid var(--riga);border-radius:99px;padding:10px 14px}
+
+/* domande */
+details{border-bottom:1px solid var(--riga);padding:14px 0}
+summary{font:600 18px/1.35 var(--fa);color:var(--bp);cursor:pointer;list-style:none;padding-right:28px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:-2px;font:400 26px/1 var(--fa);color:var(--bn)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--ink)}
+
+/* modulo */
+.chiudi{background:var(--bp);color:var(--w);border:0}
+.chiudi h2,.chiudi .lab{color:var(--w)}
+.chiudi .lead{color:var(--velo)}
+form{background:var(--w);color:var(--ink);border-radius:var(--r);padding:22px;display:grid;gap:14px;max-width:560px}
+label{font:600 14px/1.3 var(--fa);color:var(--bp);display:grid;gap:6px}
+input,select{font:400 17px/1.3 var(--fs);padding:13px 12px;border:1px solid #A9BED3;border-radius:8px;width:100%;background:var(--w);color:var(--ink)}
+.consenso{display:flex;gap:10px;align-items:flex-start;font:400 14px/1.45 var(--fs);color:var(--gt)}
+.consenso input{width:20px;height:20px;flex:none;margin-top:2px}
+.hp{position:absolute;left:-9999px}
+.chiudi .g2{align-items:start;gap:32px}
+.chiudi .alt a{color:var(--w)}
+
+/* piede */
+footer{padding:28px 0 90px;font-size:14px;color:var(--gt);border-top:1px solid var(--riga)}
+footer .frase{font:600 16px/1.4 var(--fa);color:var(--bp);margin-bottom:8px}
+
+/* barra fissa su telefono */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:var(--w);border-top:1px solid var(--riga)}
+.barra .btn{min-height:48px;font-size:16px;padding:12px}
+@media(min-width:820px){.barra{display:none}footer{padding-bottom:28px}}
+
+/* consenso cookie */
+.ck{position:fixed;left:12px;right:12px;bottom:74px;z-index:30;max-width:520px;margin:0 auto;background:var(--w);border:1px solid var(--riga);border-radius:var(--r);box-shadow:0 10px 30px rgba(18,58,99,.18);padding:16px;font-size:15px}
+.ck p{margin:0 0 12px}
+.ck .azioni{gap:8px}
+.ck .btn{min-height:44px;padding:11px 16px;font-size:15px}
+@media(min-width:820px){.ck{bottom:16px}}
+</style></head><body><header class="top">
+ <div class="wrap">
+  <a href="#" aria-label="NIPEC Estetica">
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 120" role="img" aria-label="NIPEC Estetica"><g transform="translate(10,10)"><circle cx="50" cy="50" r="40" fill="none" stroke="#DBE7F3" stroke-width="2.6"/><path d="M50 10 A40 40 0 1 1 30 15.36" fill="none" stroke="#1C6EA4" stroke-width="7.5" stroke-linecap="round"/><circle cx="30" cy="15.36" r="5.4" fill="#123A63"/><rect x="33.5" y="52" width="7" height="15" rx="3.5" fill="#5AA6D6"/><rect x="46.5" y="44" width="7" height="23" rx="3.5" fill="#1C6EA4"/><rect x="59.5" y="36" width="7" height="31" rx="3.5" fill="#123A63"/></g><text x="140" y="62" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="600" letter-spacing="10.5" fill="#123A63">NIPEC</text><g><rect x="140" y="75" width="67.34" height="3" fill="#008C45"/><rect x="207.33" y="75" width="67.34" height="3" fill="#FFFFFF" stroke="#D4E3EF" stroke-width=".5"/><rect x="274.66" y="75" width="67.34" height="3" fill="#CD212A"/></g><text x="142" y="96" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500" letter-spacing="8" fill="#1C6EA4">ESTETICA</text></svg>
+  </a>
+  <a class="tel" href="tel:+393518466025">351 846 6025</a>
+ </div>
+</header><main><section class="hero"><div class="wrap" style="display:block;max-width:760px"><span class="lab">Richiesta ricevuta</span><h1>Grazie. Ti richiamiamo noi.</h1><p class="lead">Di solito entro la giornata lavorativa. Se hai fretta, scrivici subito.</p><div class="azioni"><a class="btn btn-p" href="https://wa.me/393518466025" target="_blank" rel="noopener">WhatsApp 351 846 6025</a><a class="btn btn-o" href="index.html">Torna alla pagina</a></div></div></section></main><footer><div class="wrap"><div class="frase">Non vendiamo dispositivi. Costruiamo sistemi di lavoro.</div><p>NIPEC Estetica — PHD System S.r.l. · P.IVA 04696530981 · Via Rovetta 29, 25080 Padenghe sul Garda (BS) · <a href="mailto:info@nipecestetica.com">info@nipecestetica.com</a></p></div></footer>
+<script>
+/* CONFIGURAZIONE: stessi valori di index.html */
+const CFG = { googleAds: '', conversioneModulo: '' };   // es. 'AW-123456789' e 'AW-123456789/XyZ'
+let ok=false; try{ok=localStorage.getItem('nipec-ck')==='si'}catch(e){}
+if (CFG.googleAds && CFG.conversioneModulo) {
+  window.dataLayer=window.dataLayer||[]; function gtag(){dataLayer.push(arguments)}
+  gtag('consent','default',{ad_storage:ok?'granted':'denied',ad_user_data:ok?'granted':'denied',ad_personalization:'denied',analytics_storage:'denied'});
+  const s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+CFG.googleAds; document.head.appendChild(s);
+  gtag('js',new Date()); gtag('config',CFG.googleAds); gtag('event','conversion',{send_to:CFG.conversioneModulo});
+}
+</script></body></html>
